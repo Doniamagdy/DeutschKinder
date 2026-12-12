@@ -1,4 +1,4 @@
- import { Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import "./App.css";
 import PublicLayout from "./shared/components/Layout/PublicLayout";
 import Home from "./modules/Home/Home";
@@ -11,7 +11,6 @@ import VerstecktSpiel from "./modules/ZweiteKlasse/VerstecktSpiel/VerstecktSpiel
 
 import ErsteKlasseHome from "./modules/ErsteKlasseHome/ErsteKlasseHome";
 import ZweiteKlasseHome from "./modules/ZweiteKlasseHome/ZweiteKlasseHome";
-// import Zahlen from "./modules/ErsteKlasse/Zahlen/Zahlen";
 
 import Grade1List from "./modules/KlassenListe/Grade1/Grade1List";
 
@@ -29,7 +28,7 @@ import FarbenDragDrop from "./modules/ErsteKlasse/FarbenDragDrop/FarbenDragDrop"
 import SpinWheel from "./modules/ZweiteKlasse/SpinWeel/SpinWeel";
 import IslandMazeGame from "./modules/ZweiteKlasse/Islandmazegame/Islandmazegame";
 
-
+import Schneemann from "./modules/ZweiteKlasse/Schneemann/Schneemann";
 import Ampel from "./modules/Ampel/Ampel";
 function App() {
   return (
@@ -60,11 +59,11 @@ function App() {
         <Route path="*" element={<h1>404 Not Found</h1>} />
 
         <Route path="domino" element={<WortBildDomino />} />
-             <Route path="farben-drag-drop" element={<FarbenDragDrop />} />
+        <Route path="farben-drag-drop" element={<FarbenDragDrop />} />
         <Route path="spin-wheel" element={<SpinWheel />} />
-                        <Route path="maze-game" element={<IslandMazeGame />} />
-                        <Route path="ampel" element={<Ampel />} />
-
+        <Route path="maze-game" element={<IslandMazeGame />} />
+        <Route path="ampel" element={<Ampel />} />
+        <Route path="schneemann" element={<Schneemann />} />
       </Route>
     </Routes>
   );

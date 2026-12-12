@@ -4,6 +4,7 @@ import image2 from "../../assets/Screenshot 2026-10-15 074153.png";
 import image3 from "../../assets/1036609.png";
 import image4 from "../../assets/spin.png";
 import image5 from "../../assets/pirates.avif";
+import image6 from "../../assets/two-cheerful-children-building-a-snowman-in-a-snowy-winter-forest-scene-vector.jpg";
 
 function ZweiteKlasseHome() {
 const lessons = [
@@ -38,7 +39,13 @@ const lessons = [
       button: "Der Schatz",
       link: "/maze-game",
     },
-   
+
+    {
+      title: "Der Schneemann",
+      image: image6,
+      button: "Der Schneemann",
+      link: "/schneemann",
+    },
   ];
 
 
