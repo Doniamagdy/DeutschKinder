@@ -30,6 +30,9 @@ import IslandMazeGame from "./modules/ZweiteKlasse/Islandmazegame/Islandmazegame
 
 import Schneemann from "./modules/ZweiteKlasse/Schneemann/Schneemann";
 import Ampel from "./modules/Ampel/Ampel";
+import Kleiderschrank from "./modules/ZweiteKlasse/Kleiderschrank/Kleiderschrank";
+import SchneemannStory from "./modules/ZweiteKlasse/SchneemannStory/SchneemannStory";
+
 function App() {
   return (
     <Routes>
@@ -64,6 +67,8 @@ function App() {
         <Route path="maze-game" element={<IslandMazeGame />} />
         <Route path="ampel" element={<Ampel />} />
         <Route path="schneemann" element={<Schneemann />} />
+        <Route path="kleidung" element={<Kleiderschrank />} />
+        <Route path="schneemann-story" element={<SchneemannStory />} />
       </Route>
     </Routes>
   );

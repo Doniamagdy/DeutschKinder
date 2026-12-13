@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import snowBackground from "../../../assets/snow.avif";
+import snowBackground from "../../../assets/christmas-winter-landscape-skating-rink-vector.jpg";
 
-/* ---------- الصور: حطي الملفات دي في src/assets بنفس الأسماء ---------- */
 import snowmanImg from "../../../assets/snowman-white-background_1308-129746.png";
-import hatImg from "../../../assets/cartoon-illustration-of-a-winter-beanie-hat-in-purple-with-pom-pom-vector.jpg";
+import hatImg from "../../../assets/mutze.png";
 import mittensImg from "../../../assets/FREE-Blue-Mittens-Clipart-with-outline-WM.png";
 import scarfImg from "../../../assets/istockphoto-2177484982-612x612.png";
 import bootsImg from "../../../assets/istockphoto-1329376112-612x612.jpg";
@@ -12,11 +11,6 @@ const ITEMS = [
   { k: "muetze", de: "die Mütze", e: "🧢", img: hatImg, w: true, task: "Gib dem Schneemann die Mütze!" },
   { k: "schal", de: "der Schal", e: "🧣", img: scarfImg, w: true, task: "Gib dem Schneemann den Schal!" },
   { k: "hand", de: "die Handschuhe", e: "🧤", img: mittensImg, w: true, task: "Gib dem Schneemann die Handschuhe!" },
-  { k: "stiefel", de: "die Stiefel", e: "🥾", img: bootsImg, w: true, task: "Gib dem Schneemann die Stiefel!" },
-  { k: "jacke", de: "die Jacke", e: "🧥", w: true, task: "Gib dem Schneemann die Jacke!" },
-  { k: "brille", de: "die Sonnenbrille", e: "🕶️", w: false },
-  { k: "badehose", de: "die Badehose", e: "🩳", w: false },
-  { k: "sandalen", de: "die Sandalen", e: "🩴", w: false },
 ];
 
 const QUIZ = [
@@ -43,29 +37,35 @@ function speak(text) {
   }
 }
 
-/* صورة أو إيموجي للعنصر في الشريط */
+/* Image or emoji for a card (stretches to the card height) */
 function ItemIcon({ item }) {
   if (item.img) {
-    return <img src={item.img} alt={item.de} className="h-10 w-10 object-contain sm:h-12 sm:w-12" draggable="false" />;
+    return (
+      <img
+        src={item.img}
+        alt={item.de}
+        className="min-h-0 w-full flex-1 object-contain"
+        draggable="false"
+      />
+    );
   }
-  return <span className="text-3xl sm:text-4xl">{item.e}</span>;
+  return <span className="flex flex-1 items-center justify-center text-3xl sm:text-4xl">{item.e}</span>;
 }
 
-/* ---------- أماكن كل قطعة على السنو مان (بإحداثيات الـ SVG) ----------
-   لو عايزة تظبطي مكان قطعة، غيّري x / y / w / h بتاعتها هنا (وفي Snowman تحت). */
+/* ---------- Positions of each clothing piece on the snowman (SVG coordinates) ---------- */
 const VB = { x: -30, y: -140, w: 660, h: 830 };
 const TARGETS = {
-  muetze: [{ x: 190, y: -135, w: 210, h: 218 }],
+  muetze: [{ x: 190, y: -100, w: 200, h: 218 }],
   schal: [{ x: 135, y: 120, w: 320, h: 320 }],
   stiefel: [{ x: 125, y: 430, w: 340, h: 289 }],
-  jacke: [{ x: 190, y: 225, w: 215, h: 185 }],
+
   hand: [
     { x: -35, y: 200, w: 85, h: 119, crop: "0 190 500 700" },
     { x: 540, y: 90, w: 85, h: 119, crop: "505 130 500 700" },
   ],
 };
 
-/* ---------- القطعة بتطير من الشريط لحد السنو مان ---------- */
+/* ---------- The piece flies from the card to the snowman ---------- */
 function Fly({ f, onDone }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -154,21 +154,20 @@ function Scene() {
   );
 }
 
-/* ---------- The snowman image + clothes images on top ----------
-   لو عايزة تظبطي مكان أي قطعة، غيّري x / y / width / height بتاعتها تحت. */
+/* ---------- Snowman: takes the full available height (no scroll) ---------- */
 function Snowman({ worn, svgRef }) {
   return (
     <svg
       ref={svgRef}
       viewBox="-30 -140 660 830"
-      className="mx-auto w-[min(72vw,300px)] max-h-[40svh] drop-shadow-lg"
+      className="h-full max-h-full w-auto max-w-full drop-shadow-lg"
       role="img"
       aria-label="Schneemann"
     >
       <ellipse cx="305" cy="640" rx="200" ry="16" fill="#2c5a85" opacity=".22" />
       <image href={snowmanImg} x="0" y="0" width="600" height="630" />
 
-      {/* Jacke (مفيش صورة ليها، فلسه رسم SVG) */}
+      {/* Jacke (no image, still an SVG drawing) */}
       {worn.jacke && (
         <g>
           <path
@@ -183,16 +182,11 @@ function Snowman({ worn, svgRef }) {
         </g>
       )}
 
-      {/* Stiefel */}
       {worn.stiefel && <image href={bootsImg} x="125" y="430" width="340" height="289" />}
-
-      {/* Schal */}
       {worn.schal && <image href={scarfImg} x="135" y="120" width="320" height="320" />}
-
-      {/* Mütze */}
       {worn.muetze && <image href={hatImg} x="190" y="-135" width="210" height="218" />}
 
-      {/* Handschuhe: الصورة فيها اتنين، بنقص كل واحدة لوحدها */}
+      {/* Mittens: the image has two, each one is cropped separately */}
       {worn.hand && (
         <g>
           <svg x="-35" y="200" width="85" height="119" viewBox="0 190 500 700">
@@ -221,6 +215,18 @@ export default function Schneemann() {
   const [landed, setLanded] = useState({});
   const [flying, setFlying] = useState([]);
   const svgRef = useRef(null);
+
+  /* Lock page scroll while this screen is open */
+  useEffect(() => {
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
+    };
+  }, []);
 
   const launch = (item, el) => {
     const svg = svgRef.current;
@@ -326,142 +332,151 @@ export default function Schneemann() {
   ];
 
   return (
-    <div className="relative min-h-[100svh] w-full overflow-x-hidden text-slate-800" style={{ fontFamily: '"Baloo 2","Comic Sans MS","Trebuchet MS",sans-serif' }}>
+    <div
+      className="fixed inset-0 overflow-hidden text-slate-800"
+      style={{ fontFamily: '"Baloo 2","Comic Sans MS","Trebuchet MS",sans-serif' }}
+    >
       <Scene />
       <Snowfall />
       {flying.map((f) => (
         <Fly key={f.id} f={f} onDone={onFlyDone} />
       ))}
 
-      <div className="relative z-20 flex min-h-[100svh] flex-col">
-        {/* Navbar */}
-        <header className="sticky top-0 z-30 border-b-4 border-sky-200 bg-white/80 backdrop-blur">
-          <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-2 px-3 py-2 sm:flex-row sm:px-4">
-            <h1 className="text-2xl font-bold">⛄ Das ist Schneemann</h1>
-            <nav className="flex w-full flex-wrap justify-center gap-2 sm:w-auto">
-              {tabs.map(([k, label, fn]) => (
-                <button
-                  key={k}
-                  onClick={fn}
-                  className={`rounded-full border-2 border-sky-600 px-3 py-1 text-sm transition sm:px-4 sm:text-base ${
-                    tab === k ? "bg-sky-600 text-white" : "bg-white text-sky-700 hover:bg-sky-50"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </nav>
-          </div>
-
-          {/* Clothes bar — right under the navbar */}
-          {showStrip && (
-            <div className="border-t-2 border-sky-100 bg-sky-50/90">
-              <div className="mx-auto flex max-w-5xl gap-3 overflow-x-auto px-3 py-2 sm:px-4">
-                {stripItems.map((it) => (
-                  <button
-                    key={it.k}
-                    onClick={(e) => pick(it, e)}
-                    disabled={tab === "dress" && worn[it.k]}
-                    className="flex min-w-[96px] sm:min-w-[110px] flex-col items-center rounded-2xl border-4 border-sky-200 bg-white px-2 py-1 transition hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
-                  >
-                    <ItemIcon item={it} />
-                    <span className="text-base font-bold leading-tight">{it.de}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+      <div className="relative z-20 flex h-full w-full flex-col">
+        {/* Tabs centered */}
+        <header className="flex shrink-0 justify-center px-3 py-2">
+          <nav className="flex flex-wrap items-center justify-center gap-2">
+            {tabs.map(([k, label, fn]) => (
+              <button
+                key={k}
+                onClick={fn}
+                className={`rounded-md border-2 border-sky-600 px-3 py-1 text-sm transition sm:px-4 sm:text-base ${
+                  tab === k ? "bg-sky-600 text-white" : "bg-white text-sky-700 hover:bg-sky-50"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
         </header>
 
-        {/* Content */}
-        <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-3 pb-4 pt-3 sm:px-4 sm:pt-4 sm:pb-6">
-          {tab === "learn" && (
-            <section className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 rounded-3xl border-4 border-sky-200 bg-white/85 p-5 text-center shadow-lg backdrop-blur-sm sm:p-7">
-              <h2 className="text-2xl font-bold text-sky-800 sm:text-3xl">Winterkleidung</h2>
-              <p className="text-lg font-semibold text-sky-900">
-                Tippe auf ein Kleidungsstück und höre das Wort.
-              </p>
-              <button
-                onClick={startDress}
-                className="rounded-2xl bg-red-500 px-6 py-3 text-lg font-bold text-white shadow-md transition hover:scale-105"
-              >
-                Den Schneemann anziehen ⛄
-              </button>
-            </section>
-          )}
+        {/* 3 columns: empty | center | cards  -> the center is exactly in the middle of the screen */}
+        <div className="grid min-h-0 flex-1 grid-cols-[6rem_1fr_6rem] gap-2 px-2 pb-2 sm:grid-cols-[8rem_1fr_8rem] sm:gap-4 sm:px-4">
+          {/* Empty column for balance */}
+          <div aria-hidden="true" />
 
-          {tab === "dress" && (
-            <section className="text-center">
-              <div className="mx-auto max-w-md rounded-2xl border-4 border-yellow-400 bg-yellow-50 px-4 py-2 text-xl">
-                {finishedDress ? (
-                  <>
-                    🎉 Super! Der Schneemann hat nicht mehr kalt!
-                    <br />
-                    <small>Es ist warm.</small>
-                  </>
-                ) : (
-                  <>
-                    {queue[0].task}
-                    <br />
-                    <small>{queue[0].de}</small>
-                  </>
-                )}
-              </div>
-              <p className={`min-h-8 text-lg font-bold ${msg.ok ? "text-green-700" : "text-red-600"}`}>{msg.t}</p>
-              {finishedDress && (
-                <button onClick={startQuiz} className="rounded-2xl bg-red-500 px-6 py-2 text-xl text-white">
-                  Weiter zum Quiz ✏️
-                </button>
-              )}
-            </section>
-          )}
-
-          {tab === "quiz" && (
-            <section className="mx-auto w-full max-w-xl text-center">
-              {qi >= QUIZ.length ? (
-                <div className="rounded-3xl border-4 border-sky-200 bg-white/90 p-6 text-2xl">
-                  🏆 Fertig!
-                  <br />
-                  {score} / {QUIZ.length} ⭐
-                  <p className="text-lg">{score >= 5 ? "Sehr gut!" : "Noch einmal?"}</p>
-                  <button onClick={startQuiz} className="rounded-2xl bg-red-500 px-6 py-2 text-xl text-white">
-                    Nochmal 🔁
+          {/* Center */}
+          <main className="flex min-h-0 min-w-0 flex-col mt-20 justify-center">
+            <div className="w-full shrink-0">
+              {tab === "learn" && (
+                <section className="mx-auto flex w-full max-w-xl flex-col items-center gap-2 rounded-3xl border-4 border-sky-200 bg-white/85 p-3 text-center shadow-lg backdrop-blur-sm sm:p-4">
+                  <h2 className="text-xl font-bold text-sky-800 sm:text-2xl">Winterkleidung</h2>
+                  <p className="text-base font-semibold text-sky-900 sm:text-lg">
+                    Tippe auf ein Kleidungsstück und höre das Wort.
+                  </p>
+                  <button
+                    onClick={startDress}
+                    className="rounded-2xl bg-red-500 px-5 py-2 text-base font-bold text-white shadow-md transition hover:scale-105 sm:text-lg"
+                  >
+                    Den Schneemann anziehen ⛄
                   </button>
-                </div>
-              ) : (
-                <>
-                  <div className="mb-2 text-2xl">{QUIZ.map((_, i) => (i < score ? "⭐" : "☆"))}</div>
-                  <div className="rounded-3xl border-4 border-sky-200 bg-white/90 p-5 text-2xl">
-                    {QUIZ[qi][0].replace("___", "____")}
+                </section>
+              )}
+
+              {tab === "dress" && (
+                <section className="text-center">
+                  <div className="mx-auto max-w-md rounded-2xl border-4 border-yellow-400 bg-yellow-50 px-4 py-1 text-lg sm:text-xl">
+                    {finishedDress ? (
+                      <>
+                        🎉 Super! Der Schneemann hat nicht mehr kalt!
+                        <br />
+                        <small>Es ist warm.</small>
+                      </>
+                    ) : (
+                      <>
+                        {queue[0].task}
+                        <br />
+                        <small>{queue[0].de}</small>
+                      </>
+                    )}
                   </div>
-                  <div className="mt-3 flex flex-wrap justify-center gap-3">
-                    {QUIZ[qi][1].map((o) => (
-                      <button
-                        key={o}
-                        disabled={answered}
-                        onClick={() => answer(o)}
-                        className="rounded-2xl border-4 border-sky-600 bg-white px-5 py-2 text-xl text-sky-700 disabled:opacity-50"
-                      >
-                        {o}
-                      </button>
-                    ))}
-                  </div>
-                  <p className={`min-h-8 text-lg font-bold ${msg.ok ? "text-green-700" : "text-red-600"}`}>{msg.t}</p>
-                  {answered && (
-                    <button onClick={next} className="rounded-2xl bg-red-500 px-6 py-2 text-xl text-white">
-                      Weiter ➜
+                  <p className={`min-h-7 text-base font-bold sm:text-lg ${msg.ok ? "text-green-700" : "text-red-600"}`}>
+                    {msg.t}
+                  </p>
+                  {finishedDress && (
+                    <button onClick={startQuiz} className="rounded-2xl bg-red-500 px-6 py-1 text-lg text-white sm:text-xl">
+                      Weiter zum Quiz ✏️
                     </button>
                   )}
-                </>
+                </section>
               )}
-            </section>
-          )}
 
-          {/* Snowman standing on the snowy hill */}
-          <div className="mt-auto flex justify-center pt-3 sm:pt-4">
-            <Snowman worn={snowmanWorn} svgRef={svgRef} />
-          </div>
-        </main>
+              {tab === "quiz" && (
+                <section className="mx-auto w-full max-w-xl text-center">
+                  {qi >= QUIZ.length ? (
+                    <div className="rounded-3xl border-4 border-sky-200 bg-white/90 p-4 text-xl sm:text-2xl">
+                      🏆 Fertig!
+                      <br />
+                      {score} / {QUIZ.length} ⭐
+                      <p className="text-base sm:text-lg">{score >= 5 ? "Sehr gut!" : "Noch einmal?"}</p>
+                      <button onClick={startQuiz} className="rounded-2xl bg-red-500 px-6 py-1 text-lg text-white sm:text-xl">
+                        Nochmal 🔁
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="mb-1 text-xl sm:text-2xl">{QUIZ.map((_, i) => (i < score ? "⭐" : "☆"))}</div>
+                      <div className="rounded-3xl border-4 border-sky-200 bg-white/90 p-3 text-xl sm:p-4 sm:text-2xl">
+                        {QUIZ[qi][0].replace("___", "____")}
+                      </div>
+                      <div className="mt-2 flex flex-wrap justify-center gap-3">
+                        {QUIZ[qi][1].map((o) => (
+                          <button
+                            key={o}
+                            disabled={answered}
+                            onClick={() => answer(o)}
+                            className="rounded-2xl border-4 border-sky-600 bg-white px-5 py-1 text-lg text-sky-700 disabled:opacity-50 sm:text-xl"
+                          >
+                            {o}
+                          </button>
+                        ))}
+                      </div>
+                      <p className={`min-h-7 text-base font-bold sm:text-lg ${msg.ok ? "text-green-700" : "text-red-600"}`}>
+                        {msg.t}
+                      </p>
+                      {answered && (
+                        <button onClick={next} className="rounded-2xl bg-red-500 px-6 py-1 text-lg text-white sm:text-xl">
+                          Weiter ➜
+                        </button>
+                      )}
+                    </>
+                  )}
+                </section>
+              )}
+            </div>
+
+            {/* Snowman in the middle of the remaining space */}
+            <div className="mt-2 flex min-h-0 w-full flex-1 items-center justify-center">
+              <Snowman worn={snowmanWorn} svgRef={svgRef} />
+            </div>
+          </main>
+
+          {/* Clothes cards on the right, stacked vertically */}
+          <aside className="flex min-h-0 flex-col gap-2">
+            {showStrip &&
+              stripItems.map((it) => (
+                <button
+                  key={it.k}
+                  onClick={(e) => pick(it, e)}
+                  disabled={tab === "dress" && worn[it.k]}
+                  className="flex min-h-0 flex-1 flex-col items-center rounded-2xl border-4 border-sky-200 bg-white px-1 py-1 transition hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
+                >
+                  <ItemIcon item={it} />
+                  <span className="shrink-0 text-xs font-bold leading-tight sm:text-sm">{it.de}</span>
+                </button>
+              ))}
+          </aside>
+        </div>
       </div>
     </div>
   );

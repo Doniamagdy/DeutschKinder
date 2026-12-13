@@ -5,6 +5,7 @@ import image3 from "../../assets/1036609.png";
 import image4 from "../../assets/spin.png";
 import image5 from "../../assets/pirates.avif";
 import image6 from "../../assets/two-cheerful-children-building-a-snowman-in-a-snowy-winter-forest-scene-vector.jpg";
+import image7 from "../../assets/winter.jpg";
 
 function ZweiteKlasseHome() {
 const lessons = [
@@ -45,6 +46,13 @@ const lessons = [
       image: image6,
       button: "Der Schneemann",
       link: "/schneemann",
+    },
+
+    {
+      title: "Es ist Winter",
+      image: image7,
+      button: "Es ist Winter",
+      link: "/schneemann-story",
     },
   ];
 
